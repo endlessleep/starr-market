@@ -5,7 +5,13 @@
   const group = document.createElement('details');
   group.dataset.partV = '';
   group.className = 'sidebar-group';
-  group.open = location.pathname.endsWith('/externalities.html');
+  const isExternalities = location.pathname.endsWith('/externalities.html');
+  // Navigation never chooses a collapsed state based on the current chapter.
+  group.open = true;
+  try { group.open = localStorage.getItem('micro_part_v_open') !== 'false'; } catch {}
+  group.addEventListener('toggle', () => {
+    try { localStorage.setItem('micro_part_v_open', String(group.open)); } catch {}
+  });
   const summary = document.createElement('summary');
   summary.className = 'sidebar-group-title';
   summary.textContent = '📂 5 — Topics: Externalities & Public Goods';
@@ -14,7 +20,7 @@
   link.href = 'externalities.html';
   link.className = 'sidebar-sublink';
   link.textContent = '1 · Externalities';
-  if (group.open) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
+  if (isExternalities) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
   group.append(summary, link);
   nav.appendChild(group);
 })();
