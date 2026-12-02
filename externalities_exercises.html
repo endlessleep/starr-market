@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MICRO — Exercises Part 5-1 · Externalities</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<link rel="stylesheet" href="producer-exercises.css">
+<link rel="stylesheet" href="equilibrium-exercises.css">
+<link rel="stylesheet" href="general-equilibrium-exercises.css?v=20261117">
+<link rel="stylesheet" href="midterm-nav.css">
+<link rel="stylesheet" href="reading-progress.css">
+<script defer src="reading-progress.js"></script>
+<link rel="stylesheet" href="externalities-exercises.css">
+</head>
+<body class="equilibrium-exercises general-equilibrium-exercises">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><h1>MICRO<span>.</span></h1><button class="sidebar-close" onclick="toggleSidebar()" aria-label="Toggle navigation">✕</button></div>
+    <nav class="sidebar-nav" aria-label="Course navigation">
+    <a href="midterm.html" class="sidebar-link">Midterm Sheet</a>
+      <a href="index.html" class="sidebar-link">📂 0 — Introduction</a>
+      <div class="sidebar-group"><div class="sidebar-group-title">📂 1 — Choice Theory</div><a href="lecture1.html" class="sidebar-sublink">1 · Preferences</a><a href="utility.html" class="sidebar-sublink">2 · Utility</a><a href="choice.html" class="sidebar-sublink">3 · Choice</a><a href="exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 1-1</a><a href="consumer_preferences.html" class="sidebar-sublink">4 · Consumer Preferences</a><a href="revealed_preferences.html" class="sidebar-sublink">5 · Revealed Preferences</a><a href="consumer_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 1-2</a></div>
+      <div class="sidebar-group"><div class="sidebar-group-title">📂 2 — Consumer Theory</div><a href="consumer_theory.html" class="sidebar-sublink">1 · Consumer’s Preferences</a><a href="consumer_behavior.html" class="sidebar-sublink">2 · Consumer’s Behavior</a><a href="consumer_theory_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 2-1</a><a href="income_price_effects.html" class="sidebar-sublink">3 · Income and Price Effects</a><a href="income_price_effects_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 2-2</a></div>
+      <div class="sidebar-group"><div class="sidebar-group-title">📂 3 — Producer Theory</div><a href="producer_theory.html" class="sidebar-sublink">1 · Technology &amp; Production</a><a href="producer_theory_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 3-1</a><a href="producer_profit.html" class="sidebar-sublink">2 · Profit Maximization</a><a href="producer_costs.html" class="sidebar-sublink">3 · Cost Minimization &amp; Costs</a><a href="producer_efficiency.html" class="sidebar-sublink">4 · Efficiency</a><a href="producer_costs_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 3-2</a></div>
+      <div class="sidebar-group"><div class="sidebar-group-title">📂 4 — Equilibrium &amp; Welfare</div><a href="partial_equilibrium.html" class="sidebar-sublink">1 · Partial Equilibrium</a>
+      <a href="partial_equilibrium_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 4-1</a><a href="general_equilibrium_exchange.html" class="sidebar-sublink">2 · General Equilibrium in the Exchange Economy</a><a href="general_equilibrium_productive.html" class="sidebar-sublink">3 · General Equilibrium in the Productive Economy</a>
+      <a href="general_equilibrium_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 4-2</a></div>
+    </nav>
+    <div class="sidebar-footer"><div class="sidebar-user"><div class="user-avatar"><img src="images/avatar.png" alt="STAR NOVA" style="width:100%;height:100%;border-radius:8px;object-fit:cover"><span class="user-dot"></span></div><div class="user-name">STAR NOVA</div></div></div>
+  </aside>
+<main class="main-wrap" id="main-wrap">
+  <div class="topbar"><button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button><div class="breadcrumb">MICRO &nbsp;›&nbsp; Topics: Externalities &amp; Public Goods &nbsp;›&nbsp; <strong>Exercises Part 5-1</strong></div><div class="topbar-pill">Part V</div></div>
+  <div class="main-content">
+    <header class="page-title"><div class="page-label">Part V — Topics: Externalities &amp; Public Goods</div><h1>Exercises Part 5-1</h1><p>Externalities · Coasian bargaining · Emission trading · Pigouvian subsidy</p></header>
+
+<section class="subsection" id="exercise-1"><div class="part-banner"><span class="part-pill">Exercise 1</span><span class="part-line"></span></div><article class="exercise-card"><h2>EXERCISE 1. EXTERNALITIES</h2><div class="original-statement"><p>A steel firm on a river produces the quantity of steel \(s\) at costs \(c_s=100s^2\). Steel is sold on a market with perfect competition at the price \(p_s=2000\). For each unit of steel that is produced, 200 units of pollutants (\(e\)) are dumped into the river.</p>
+<p>Downstream there is a fishery which produces the quantity of fish \(f\) at costs \(c_f=50f^2+E\), with \(E\) the total level of pollutants dumped in the river. Fish are sold in a perfectly competitive market at price \(p_f=1200\).</p></div></article>
+<article class="question-block"><h3>Question 1</h3><div class="original-statement"><p>Determine the equilibrium quantities of steel and fish produced and corresponding profits of the steel firm and the fishery.</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 1" onclick="toggleAnswer(this,'ex1-q1')" aria-controls="ex1-q1" aria-expanded="false">Show correction — Exercise 1 · Question 1 ▾</button><div class="solution" id="ex1-q1"><h4>Step 1 — Steel firm's profit maximization</h4>
+<p>The steel firm maximizes its private profit without taking into account the damage imposed on the fishery.</p>
+<div class="math">\[
+\max_s\ \pi_s=2000s-100s^2
+\]</div>
+<p>FOC:</p>
+<div class="math">\[
+\frac{\partial\pi_s}{\partial s}
+=2000-200s=0
+\]</div>
+<div class="math">\[
+\boxed{s^*=10}
+\]</div>
+<p>Corresponding profit:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_s^*&amp;=2000\times10-100\times10^2\\
+&amp;=\boxed{10\,000}
+\end{aligned}
+\]</div>
+<h4>Step 2 — Fishery's profit maximization</h4>
+<p>Total pollution generated by the steel firm:</p>
+<div class="math">\[
+E=200s^*=200\times10=2000
+\]</div>
+<p>Pollution is a fixed cost from the fishery's point of view because the fishery cannot choose steel production.</p>
+<div class="math">\[
+\max_f\ \pi_f=1200f-50f^2-2000
+\]</div>
+<p>FOC:</p>
+<div class="math">\[
+\frac{\partial\pi_f}{\partial f}
+=1200-100f=0
+\]</div>
+<div class="math">\[
+\boxed{f^*=12}
+\]</div>
+<p>Corresponding profit:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_f^*&amp;=1200\times12-50\times12^2-2000\\
+&amp;=\boxed{5200}
+\end{aligned}
+\]</div>
+<h4>Final results:</h4>
+<div class="math">\[
+s^*=10,\qquad f^*=12
+\]</div>
+<div class="math">\[
+\pi_s^*=10\,000,\qquad \pi_f^*=5200
+\]</div></div></article>
+<article class="question-block"><h3>Question 2</h3><div class="original-statement"><p>How does the equilibrium outcome change if the externality is internalized by a merger of the two companies? What are the profits after the merger? How does total surplus compare to question 1 and 2?</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 2" onclick="toggleAnswer(this,'ex1-q2')" aria-controls="ex1-q2" aria-expanded="false">Show correction — Exercise 1 · Question 2 ▾</button><div class="solution" id="ex1-q2"><h4>Step 1 — Joint profit maximization</h4>
+<p>If both companies merge, they maximize their joint profit and internalize the externality.</p>
+<div class="math">\[
+\pi^m=\pi_f+\pi_s
+\]</div>
+<p>Since \(E=200s\):</p>
+<div class="math">\[
+\pi^m=1200f+2000s-100s^2-50f^2-200s
+\]</div>
+<p>The merged firm maximizes its profit with respect to both \(f\) and \(s\).</p>
+<h4>Step 2 — First-order conditions</h4>
+<p>With respect to fish production:</p>
+<div class="math">\[
+\frac{\partial\pi^m}{\partial f}
+=1200-100f=0
+\]</div>
+<div class="math">\[
+\boxed{f^m=12}
+\]</div>
+<p>With respect to steel production:</p>
+<div class="math">\[
+\frac{\partial\pi^m}{\partial s}
+=2000-200s-200=0
+\]</div>
+<div class="math">\[
+200s=1800
+\]</div>
+<div class="math">\[
+\boxed{s^m=9}
+\]</div>
+<p>A lower quantity of steel is produced because the merged firm now takes the marginal damage into account.</p>
+<p>Fish production remains unchanged because pollution affects the fishery's total cost but not its marginal cost of producing fish.</p>
+<h4>Step 3 — Profits after the merger</h4>
+<div class="math">\[
+\begin{aligned}
+\pi^m
+&amp;=1200\times12+1800\times9\\
+&amp;\quad-100\times9^2-50\times12^2\\
+&amp;=\boxed{15\,300}
+\end{aligned}
+\]</div>
+<h4>Step 4 — Total surplus comparison</h4>
+<p>Before the merger:</p>
+<div class="math">\[
+\begin{aligned}
+T&amp;=\pi_f^*+\pi_s^*\\
+&amp;=5200+10\,000\\
+&amp;=15\,200
+\end{aligned}
+\]</div>
+<p>After the merger:</p>
+<div class="math">\[
+T^m=\pi^m=15\,300
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{T^m-T=100}
+\]</div>
+<p>Total surplus increases because the externality is internalized.</p></div></article>
+<article class="question-block"><h3>Question 3</h3><div class="original-statement"><p>Suggest a tax policy (instead of the merger) that leads to the socially optimal outcome. What are the profits of the steel firm and the fishery in this scenario? How does total surplus compare to question 1?</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 3" onclick="toggleAnswer(this,'ex1-q3')" aria-controls="ex1-q3" aria-expanded="false">Show correction — Exercise 1 · Question 3 ▾</button><div class="solution" id="ex1-q3"><h4>Step 1 — Determine the Pigouvian tax</h4>
+<p>A Pigouvian tax policy leads to the socially optimal outcome.</p>
+<p>Since the externality is generated by the steel firm, the tax must equal the marginal cost of the externality imposed on the fishery.</p>
+<div class="math">\[
+c_f=50f^2+200s
+\]</div>
+<div class="math">\[
+t=\frac{\partial c_f}{\partial s}
+\]</div>
+<div class="math">\[
+\boxed{t=200}
+\]</div>
+<p>The steel firm must pay a tax of 200 per unit of steel produced.</p>
+<h4>Step 2 — Steel firm's profit maximization</h4>
+<div class="math">\[
+\begin{aligned}
+\pi_s&amp;=2000s-100s^2-ts\\
+&amp;=2000s-100s^2-200s\\
+&amp;=1800s-100s^2
+\end{aligned}
+\]</div>
+<p>FOC:</p>
+<div class="math">\[
+\frac{\partial\pi_s}{\partial s}
+=1800-200s=0
+\]</div>
+<div class="math">\[
+\boxed{s^t=9}
+\]</div>
+<p>The quantity is identical to the socially optimal quantity obtained after the merger.</p>
+<p>The steel firm's profit becomes:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_s^t&amp;=1800\times9-100\times9^2\\
+&amp;=\boxed{8100}
+\end{aligned}
+\]</div>
+<h4>Step 3 — Fishery's profit</h4>
+<p>The optimal quantity of fish remains unchanged:</p>
+<div class="math">\[
+f^t=12
+\]</div>
+<p>However, total pollution decreases:</p>
+<div class="math">\[
+E=200\times9=1800
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_f^t&amp;=1200\times12-50\times12^2-200\times9\\
+&amp;=\boxed{5400}
+\end{aligned}
+\]</div>
+<h4>Step 4 — Tax revenue</h4>
+<div class="math">\[
+ts^t=200\times9=\boxed{1800}
+\]</div>
+<h4>Step 5 — Total surplus</h4>
+<p>Tax revenue must be included in total surplus because it is a transfer from the steel firm to the government, not a destruction of resources.</p>
+<div class="math">\[
+\begin{aligned}
+T^t&amp;=\pi_s^t+\pi_f^t+ts^t\\
+&amp;=8100+5400+1800\\
+&amp;=\boxed{15\,300}
+\end{aligned}
+\]</div>
+<p>Consequently:</p>
+<div class="math">\[
+T^t=T^m&gt;T
+\]</div>
+<p>The Pigouvian tax achieves the same efficient outcome as the merger.</p></div></article>
+<div class="remark original-statement"><p>Now, consider that river’s properties rights are assigned to either the steel or fish company.</p></div>
+<article class="question-block"><h3>Question 4</h3><div class="original-statement"><p>Assume that the property rights of the river are assigned to the steel firm. What is the maximum amount the fishery is willing to pay for a reduction of the steel firm’s production to the socially efficient amount? What is the minimum amount the steel firm would be willing to accept to reduce production to the social optimum? Would there be room for negotiations?</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 4" onclick="toggleAnswer(this,'ex1-q4')" aria-controls="ex1-q4" aria-expanded="false">Show correction — Exercise 1 · Question 4 ▾</button><div class="solution" id="ex1-q4"><p>The steel firm owns the river. Without negotiations, it can freely pollute and produces its privately optimal quantity.</p>
+<p>The objective is to reduce steel production from 10 to 9.</p>
+<div class="math">\[
+s^*=10\longrightarrow s^m=9
+\]</div>
+<h4>Step 1 — Maximum willingness to pay of the fishery</h4>
+<p>The reduction in pollution costs is:</p>
+<div class="math">\[
+200(10-9)=200
+\]</div>
+<p>Equivalently, the fishery's profit increases from 5200 to 5400.</p>
+<div class="math">\[
+5400-5200=200
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{t_{\max}=200}
+\]</div>
+<h4>Step 2 — Minimum willingness to accept of the steel firm</h4>
+<p>Without negotiations:</p>
+<div class="math">\[
+\pi_s(10)=10\,000
+\]</div>
+<p>When steel production decreases to 9:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_s(9)&amp;=2000\times9-100\times9^2\\
+&amp;=9900
+\end{aligned}
+\]</div>
+<p>The steel firm's loss is:</p>
+<div class="math">\[
+10\,000-9900=100
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{t_{\min}=100}
+\]</div>
+<h4>Step 3 — Room for negotiations</h4>
+<p>The fishery is willing to pay up to 200, while the steel firm requires at least 100.</p>
+<div class="math">\[
+\boxed{t\in[100,200]}
+\]</div>
+<p>There is room for negotiations. Any payment strictly between 100 and 200 makes both companies strictly better off.</p>
+<p>At either endpoint, one company is indifferent and the other benefits.</p>
+<p>The socially efficient quantity can be reached through bargaining.</p>
+<p><strong>Important distinction:</strong> There is no Pigouvian tax in this question. The steel firm's profit at \(s=9\) is 9900, not 8100. The latter is the profit after taxation in Question 3.</p></div></article>
+<article class="question-block"><h3>Question 5</h3><div class="original-statement"><p>Assume that the property rights of the river are assigned to the fishery. Determine the maximum amount that the steel firm would be willing to pay for being allowed to produce the socially optimal amount of steel. What is the minimum payment the fishery would demand to allow the production of the socially optimal amount of steel? Would there be room for negotiations?</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 5" onclick="toggleAnswer(this,'ex1-q5')" aria-controls="ex1-q5" aria-expanded="false">Show correction — Exercise 1 · Question 5 ▾</button><div class="solution" id="ex1-q5"><p>The fishery now owns the property rights and can prevent pollution. Without an agreement, no steel production is authorized.</p>
+<p>The objective is to allow steel production to increase from 0 to 9.</p>
+<div class="math">\[
+s=0\longrightarrow s^m=9
+\]</div>
+<h4>Step 1 — Maximum willingness to pay of the steel firm</h4>
+<p>Without an agreement:</p>
+<div class="math">\[
+\pi_s(0)=0
+\]</div>
+<p>If the steel firm can produce 9 units:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_s(9)&amp;=2000\times9-100\times9^2\\
+&amp;=9900
+\end{aligned}
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{t_{\max}=9900-0=9900}
+\]</div>
+<h4>Step 2 — Minimum willingness to accept of the fishery</h4>
+<p>Without pollution:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_f&amp;=1200\times12-50\times12^2\\
+&amp;=7200
+\end{aligned}
+\]</div>
+<p>With steel production equal to 9:</p>
+<div class="math">\[
+\begin{aligned}
+\pi_f&amp;=1200\times12-50\times12^2-200\times9\\
+&amp;=5400
+\end{aligned}
+\]</div>
+<p>The fishery's loss is:</p>
+<div class="math">\[
+7200-5400=1800
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{t_{\min}=1800}
+\]</div>
+<h4>Step 3 — Room for negotiations</h4>
+<div class="math">\[
+t_{\max}&gt;t_{\min}
+\]</div>
+<div class="math">\[
+\boxed{t\in[1800,9900]}
+\]</div>
+<p>There is room for negotiations.</p>
+<p>Both assignments of property rights can lead to the same socially efficient quantity, but the distribution of profits is different.</p>
+<p>This illustrates the Coase Theorem.</p></div></article>
+<article class="question-block"><h3>Question 6</h3><div class="original-statement"><p>What is the change in total surplus due to the assignment of property rights (without negotiations) in questions 4 and 5 compared to question 2?</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 6" onclick="toggleAnswer(this,'ex1-q6')" aria-controls="ex1-q6" aria-expanded="false">Show correction — Exercise 1 · Question 6 ▾</button><div class="solution" id="ex1-q6"><p>The reference point is the socially optimal surplus from Question 2:</p>
+<div class="math">\[
+T^m=15\,300
+\]</div>
+<h4>Case 1 — Steel firm owns the property rights</h4>
+<p>Without negotiations:</p>
+<div class="math">\[
+s=10,\qquad f=12
+\]</div>
+<p>Total surplus:</p>
+<div class="math">\[
+\begin{aligned}
+T&amp;=\pi_s+\pi_f\\
+&amp;=10\,000+5200\\
+&amp;=15\,200
+\end{aligned}
+\]</div>
+<p>Compared to the social optimum:</p>
+<div class="math">\[
+\begin{aligned}
+\Delta T&amp;=15\,200-15\,300\\
+&amp;=\boxed{-100}
+\end{aligned}
+\]</div>
+<h4>Case 2 — Fishery owns the property rights</h4>
+<p>Without negotiations, no steel production is authorized.</p>
+<div class="math">\[
+s=0,\qquad f=12
+\]</div>
+<p>Total surplus:</p>
+<div class="math">\[
+\begin{aligned}
+T&amp;=\pi_s+\pi_f\\
+&amp;=0+7200\\
+&amp;=7200
+\end{aligned}
+\]</div>
+<p>Compared to the social optimum:</p>
+<div class="math">\[
+\begin{aligned}
+\Delta T&amp;=7200-15\,300\\
+&amp;=\boxed{-8100}
+\end{aligned}
+\]</div>
+<p>Both situations are inefficient without negotiations.</p>
+<p>The question asks for surplus <strong>without negotiations</strong>, not after a successful Coasian agreement.</p></div></article>
+<article class="question-block"><h3>Question 7</h3><div class="original-statement"><p>Assume again that the steel firm is assigned the property rights of the river. The fish company can make a take-it-or-leave-it offer to the steel firm, which consists of the number \(r\) of units by which the steel production should be reduced and a compensation payment \(t\). Determine the optimal offer \((r^*,t^*)\) from the point of view of the fishermen. Assume that the steel firm accepts an offer whenever it is at least as well off as without an agreement.</p></div><button type="button" class="toggle" data-label="Exercise 1 · Question 7" onclick="toggleAnswer(this,'ex1-q7')" aria-controls="ex1-q7" aria-expanded="false">Show correction — Exercise 1 · Question 7 ▾</button><div class="solution" id="ex1-q7"><p>Without an agreement, the steel firm produces 10 units.</p>
+<p>If the fishery proposes a reduction of \(r\) units:</p>
+<div class="math">\[
+s=10-r
+\]</div>
+<h4>Step 1 — Steel firm's participation constraint</h4>
+<p>Without an agreement:</p>
+<div class="math">\[
+\pi_s^*=10\,000
+\]</div>
+<p>With an agreement:</p>
+<div class="math">\[
+\pi_s=2000(10-r)-100(10-r)^2+t
+\]</div>
+<p>The steel firm accepts the offer if its profit with the agreement is at least equal to its profit without the agreement.</p>
+<div class="math">\[
+2000(10-r)-100(10-r)^2+t
+\geq10\,000
+\]</div>
+<p>Develop the expression:</p>
+<div class="math">\[
+\begin{aligned}
+20\,000-2000r-10\,000
++2000r-100r^2+t
+&amp;\geq10\,000\\
+10\,000-100r^2+t
+&amp;\geq10\,000\\
+t&amp;\geq100r^2
+\end{aligned}
+\]</div>
+<p>The fishery wants to pay the lowest compensation that the steel firm will accept.</p>
+<p>Therefore, the participation constraint binds:</p>
+<div class="math">\[
+\boxed{t=100r^2}
+\]</div>
+<h4>Step 2 — Fishery's profit maximization</h4>
+<p>The fishery's profit after compensation is:</p>
+<div class="math">\[
+\pi_f=1200f-50f^2-200(10-r)-t
+\]</div>
+<p>Since \(f=12\):</p>
+<div class="math">\[
+\begin{aligned}
+\pi_f
+&amp;=1200\times12-50\times12^2\\
+&amp;\quad-200(10-r)-t\\
+&amp;=5200+200r-t
+\end{aligned}
+\]</div>
+<p>Substitute the minimum compensation:</p>
+<div class="math">\[
+\max_{0\leq r\leq10}\ \pi_f
+=5200+200r-100r^2
+\]</div>
+<h4>Step 3 — Determine the optimal reduction</h4>
+<p>FOC:</p>
+<div class="math">\[
+\frac{\partial\pi_f}{\partial r}
+=200-200r=0
+\]</div>
+<div class="math">\[
+\boxed{r^*=1}
+\]</div>
+<p>The second derivative is negative, so this is a maximum.</p>
+<h4>Step 4 — Determine the compensation payment</h4>
+<div class="math">\[
+\begin{aligned}
+t^*&amp;=100(r^*)^2\\
+&amp;=100\times1^2\\
+&amp;=100
+\end{aligned}
+\]</div>
+<p>The optimal offer is:</p>
+<div class="math">\[
+\boxed{(r^*,t^*)=(1,100)}
+\]</div>
+<h4>Step 5 — Comparison with the social optimum</h4>
+<div class="math">\[
+s=10-r^*=10-1=9
+\]</div>
+<p>The resulting production is identical to the socially efficient quantity.</p>
+<p>After compensation:</p>
+<div class="math">\[
+\pi_s=9900+100=10\,000
+\]</div>
+<div class="math">\[
+\pi_f=5400-100=5300
+\]</div>
+<p>The steel firm is exactly as well off as without an agreement. The fishery captures the entire additional surplus because it makes a take-it-or-leave-it offer.</p></div></article>
+<details class="exercise-summary"><summary>Show summary comparison</summary><div class="table-scroll"><table class="compact-table"><thead><tr><th>Situation</th><th>Steel production</th><th>Fish production</th><th>Total surplus</th></tr></thead><tbody><tr><td>Private equilibrium</td><td>10</td><td>12</td><td>15,200</td></tr><tr><td>Merger</td><td>9</td><td>12</td><td>15,300</td></tr><tr><td>Pigouvian tax</td><td>9</td><td>12</td><td>15,300</td></tr><tr><td>Steel rights, successful negotiation</td><td>9</td><td>12</td><td>15,300</td></tr><tr><td>Fishery rights, successful negotiation</td><td>9</td><td>12</td><td>15,300</td></tr><tr><td>Steel rights, without negotiation</td><td>10</td><td>12</td><td>15,200</td></tr><tr><td>Fishery rights, without negotiation</td><td>0</td><td>12</td><td>7,200</td></tr><tr><td>Take-it-or-leave-it offer</td><td>9</td><td>12</td><td>15,300</td></tr></tbody></table></div></details>
+<details class="provenance"><summary>Correction provenance</summary><p>Questions 1–3 follow the professor’s handwritten correction. Questions 4–6 were corrected by ChatGPT to distinguish bargaining from taxation and account for the no-agreement outcome. Question 7 was completed by ChatGPT.</p></details></section>
+<section class="subsection" id="exercise-2"><div class="part-banner"><span class="part-pill">Exercise 2</span><span class="part-line"></span></div><article class="exercise-card"><h2>EXERCISE 2. EXTERNALITIES (BIS)</h2><div class="original-statement"><p>The steel industry of the country Dauphinia is made up of two companies: firm 1 and firm 2. Each emits 20 tons of CO2 per year.</p>
+<p>The government of Dauphinia wants to reduce total emissions per year by 10 tons. Total abatement costs are given by \(C_1=r_1^2\) for firm 1 and by \(C_2=4r_2^2\) for firm 2. Here, \(r_1\) and \(r_2\) represent the respective yearly emission reductions in tons.</p></div></article>
+<article class="question-block"><h3>Question 1</h3><div class="original-statement"><p>Determine the total emission reduction costs if the government requires both companies to reduce emissions by the same amount.</p></div><button type="button" class="toggle" data-label="Exercise 2 · Question 1" onclick="toggleAnswer(this,'ex2-q1')" aria-controls="ex2-q1" aria-expanded="false">Show correction — Exercise 2 · Question 1 ▾</button><div class="solution" id="ex2-q1"><h4>Step 1 — Total emission reduction constraint</h4>
+<p>The government wants to reduce total emissions by 10 tons.</p>
+<div class="math">\[
+r_1+r_2=10
+\]</div>
+<p>Both firms must reduce emissions by the same amount:</p>
+<div class="math">\[
+r_1=r_2
+\]</div>
+<p>Substitute:</p>
+<div class="math">\[
+2r_1=10
+\]</div>
+<div class="math">\[
+\boxed{r_1^*=r_2^*=5}
+\]</div>
+<h4>Step 2 — Individual abatement costs</h4>
+<p>For firm 1:</p>
+<div class="math">\[
+C_1^*=5^2=25
+\]</div>
+<p>For firm 2:</p>
+<div class="math">\[
+C_2^*=4\times5^2=100
+\]</div>
+<h4>Step 3 — Total abatement costs</h4>
+<div class="math">\[
+\begin{aligned}
+TC^*&amp;=C_1^*+C_2^*\\
+&amp;=25+100\\
+&amp;=\boxed{125}
+\end{aligned}
+\]</div>
+<p>Although both firms reduce emissions by the same amount, firm 2 faces higher abatement costs.</p></div></article>
+<article class="question-block"><h3>Question 2</h3><div class="original-statement"><p>By how much would each firm reduce emissions if there was no restriction on the allocation of the emission reduction?</p></div><button type="button" class="toggle" data-label="Exercise 2 · Question 2" onclick="toggleAnswer(this,'ex2-q2')" aria-controls="ex2-q2" aria-expanded="false">Show correction — Exercise 2 · Question 2 ▾</button><div class="solution" id="ex2-q2"><h4>Step 1 — Social optimum condition</h4>
+<p>At the social optimum, firms reduce their emissions in such a way that their marginal abatement costs are equal.</p>
+<div class="math">\[
+MC_1=MC_2
+\]</div>
+<p>This condition minimizes the total cost of achieving the required emission reduction.</p>
+<h4>Step 2 — Calculate marginal abatement costs</h4>
+<div class="math">\[
+MC_1=\frac{\partial C_1}{\partial r_1}=2r_1
+\]</div>
+<div class="math">\[
+MC_2=\frac{\partial C_2}{\partial r_2}=8r_2
+\]</div>
+<h4>Step 3 — Equalize marginal abatement costs</h4>
+<div class="math">\[
+\begin{aligned}
+2r_1&amp;=8r_2\\
+r_1&amp;=4r_2
+\end{aligned}
+\]</div>
+<h4>Step 4 — Apply the total reduction constraint</h4>
+<div class="math">\[
+r_1+r_2=10
+\]</div>
+<p>Substitute \(r_1=4r_2\):</p>
+<div class="math">\[
+\begin{aligned}
+4r_2+r_2&amp;=10\\
+5r_2&amp;=10\\
+r_2^*&amp;=2
+\end{aligned}
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+r_1^*=4\times2=8
+\]</div>
+<div class="math">\[
+\boxed{r_1^*=8,\qquad r_2^*=2}
+\]</div>
+<h4>Economic intuition</h4>
+<p>Firm 1 has lower abatement costs. Therefore, it is socially efficient for firm 1 to reduce emissions more than firm 2.</p>
+<p>If marginal costs were different, it would be possible to transfer one small unit of emission reduction from the high-marginal-cost firm to the low-marginal-cost firm and decrease total costs.</p>
+<aside class="secondary-verification"><h4>Additional short verification</h4>
+<p>This calculation is not explicitly requested by the question, but it illustrates the allocative inefficiency of uniform regulation.</p>
+<div class="math">\[
+\begin{aligned}
+TC&amp;=8^2+4\times2^2\\
+&amp;=64+16\\
+&amp;=80
+\end{aligned}
+\]</div>
+<p>Compared with Question 1:</p>
+<div class="math">\[
+125-80=45
+\]</div>
+<p>The same environmental objective is achieved at a lower total cost.</p></aside></div></article>
+<article class="question-block"><h3>Question 3</h3><div class="original-statement"><p>If the government wants to reach the 10-tons reduction via the introduction of an emission trading system (ETS), how many certificates would have to be issued?</p></div><button type="button" class="toggle" data-label="Exercise 2 · Question 3" onclick="toggleAnswer(this,'ex2-q3')" aria-controls="ex2-q3" aria-expanded="false">Show correction — Exercise 2 · Question 3 ▾</button><div class="solution" id="ex2-q3"><h4>Step 1 — Initial total emissions</h4>
+<p>Each firm initially emits 20 tons per year.</p>
+<div class="math">\[
+20+20=40
+\]</div>
+<h4>Step 2 — Authorized emissions</h4>
+<p>The government wants to reduce total emissions by 10 tons.</p>
+<div class="math">\[
+40-10=30
+\]</div>
+<p>Assuming one certificate authorizes one ton of emissions:</p>
+<div class="math">\[
+\boxed{30\text{ certificates}}
+\]</div>
+<p>Certificates represent authorized remaining emissions, not the quantity of emissions reduced.</p>
+<p>The required reduction is 10 tons, but the number of certificates is 30.</p></div></article>
+<article class="question-block"><h3>Question 4</h3><div class="original-statement"><p>After trading, what will be the equilibrium allocation of emission certificates under the ETS?</p></div><button type="button" class="toggle" data-label="Exercise 2 · Question 4" onclick="toggleAnswer(this,'ex2-q4')" aria-controls="ex2-q4" aria-expanded="false">Show correction — Exercise 2 · Question 4 ▾</button><div class="solution" id="ex2-q4"><p>Under an efficient emission trading system, firms reduce their emissions according to the cost-minimizing allocation obtained in Question 2.</p>
+<div class="math">\[
+r_1^*=8,\qquad r_2^*=2
+\]</div>
+<p>Each firm initially emits 20 tons.</p>
+<h4>Firm 1</h4>
+<div class="math">\[
+20-8=\boxed{12}
+\]</div>
+<p>Firm 1 requires 12 emission certificates.</p>
+<h4>Firm 2</h4>
+<div class="math">\[
+20-2=\boxed{18}
+\]</div>
+<p>Firm 2 requires 18 emission certificates.</p>
+<h4>Verification</h4>
+<div class="math">\[
+12+18=30
+\]</div>
+<p>The total number of certificates corresponds exactly to the number issued by the government.</p>
+<div class="math">\[
+\boxed{
+\begin{aligned}
+\text{Firm 1: }&amp;12\text{ certificates}\\
+\text{Firm 2: }&amp;18\text{ certificates}
+\end{aligned}}
+\]</div>
+<p>Firm 1 reduces emissions more because its abatement costs are lower. Consequently, it requires fewer certificates.</p>
+<p>Firm 2 has higher abatement costs and requires more certificates.</p></div></article>
+<article class="question-block"><h3>Question 5</h3><div class="original-statement"><p>What will be the market price for certificates in equilibrium?</p></div><button type="button" class="toggle" data-label="Exercise 2 · Question 5" onclick="toggleAnswer(this,'ex2-q5')" aria-controls="ex2-q5" aria-expanded="false">Show correction — Exercise 2 · Question 5 ▾</button><div class="solution" id="ex2-q5"><h4>Step 1 — Equilibrium condition</h4>
+<p>In equilibrium, each firm's marginal abatement cost equals the market price of a certificate.</p>
+<div class="math">\[
+MC_1=MC_2=p
+\]</div>
+<h4>Step 2 — Substitute the optimal emission reductions</h4>
+<p>For firm 1:</p>
+<div class="math">\[
+\begin{aligned}
+MC_1&amp;=2r_1^*\\
+&amp;=2\times8\\
+&amp;=16
+\end{aligned}
+\]</div>
+<p>For firm 2:</p>
+<div class="math">\[
+\begin{aligned}
+MC_2&amp;=8r_2^*\\
+&amp;=8\times2\\
+&amp;=16
+\end{aligned}
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{p=16}
+\]</div>
+<h4>Economic intuition</h4>
+<p>If the marginal cost of reducing emissions is higher than the certificate price, it is cheaper to buy a certificate.</p>
+<p>If the marginal cost of reducing emissions is lower than the certificate price, it is cheaper to reduce emissions.</p>
+<p>At the equilibrium allocation, both marginal abatement costs equal the certificate price.</p></div></article>
+<details class="exercise-summary"><summary>Show summary comparison</summary><div class="table-scroll"><table class="compact-table"><thead><tr><th></th><th>Uniform regulation</th><th>Efficient regulation / ETS</th></tr></thead><tbody><tr><td>Firm 1: emission reduction</td><td>5</td><td>8</td></tr><tr><td>Firm 2: emission reduction</td><td>5</td><td>2</td></tr><tr><td>Total emission reduction</td><td>10</td><td>10</td></tr><tr><td>Firm 1: abatement cost</td><td>25</td><td>64</td></tr><tr><td>Firm 2: abatement cost</td><td>100</td><td>16</td></tr><tr><td>Total abatement cost</td><td>125</td><td>80</td></tr><tr><td>Firm 1: remaining emissions</td><td>15</td><td>12</td></tr><tr><td>Firm 2: remaining emissions</td><td>15</td><td>18</td></tr></tbody></table></div></details>
+<details class="exercise-summary"><summary>Methodology reminder</summary><ol><li>Write the total emission reduction constraint.</li><li>Calculate marginal abatement costs.</li><li>Equalize marginal abatement costs.</li><li>Use the constraint to solve for individual reductions.</li><li>Calculate remaining emissions to obtain certificate allocation.</li><li>Evaluate marginal abatement costs to obtain the certificate price.</li></ol></details>
+<details class="provenance"><summary>Correction provenance</summary><p>All five corrections follow the professor’s handwritten method and results. The total-cost comparison (80 versus 125) is an additional verification by ChatGPT.</p></details></section>
+<section class="subsection" id="exercise-3"><div class="part-banner"><span class="part-pill">Exercise 3</span><span class="part-line"></span></div><article class="exercise-card"><h2>EXERCISE 3. EXTERNALITIES (BIS)</h2><div class="original-statement"><p>The use of organic fertilizer has a positive externality because it helps preserve biodiversity, protecting especially insects.</p>
+<p>Private demand for organic fertilizer is given by \(x=200-2p\). Here, \(p\) denotes the price of one liter of fertilizer and \(x\) is the quantity demanded. Marginal costs for the production of one liter of organic fertilizer are equal to 50, and the fertilizer is traded on a market with perfect competition.</p>
+<p>The positive externalities of organic fertilizer (marginal benefit) are given by \(MB=\max\{50-0.3x,0\}\).</p></div></article>
+<article class="question-block"><h3>Question 1</h3><div class="original-statement"><p>Determine the equilibrium quantity of organic fertilizer (\(x^*\)).</p></div><button type="button" class="toggle" data-label="Exercise 3 · Question 1" onclick="toggleAnswer(this,'ex3-q1')" aria-controls="ex3-q1" aria-expanded="false">Show correction — Exercise 3 · Question 1 ▾</button><div class="solution" id="ex3-q1"><h4>Step 1 — Determine the private marginal benefit</h4>
+<p>The private demand function is:</p>
+<div class="math">\[
+x=200-2p
+\]</div>
+<p>To obtain the private marginal benefit curve, express price as a function of quantity.</p>
+<div class="math">\[
+\begin{aligned}
+2p&amp;=200-x\\
+p&amp;=100-0.5x
+\end{aligned}
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{PMB=100-0.5x}
+\]</div>
+<p>The inverse demand curve represents consumers' private marginal willingness to pay.</p>
+<h4>Step 2 — Determine the private marginal cost</h4>
+<p>The marginal cost of producing one liter of fertilizer is constant:</p>
+<div class="math">\[
+\boxed{PMC=50}
+\]</div>
+<p>Under perfect competition, producers supply at a price equal to marginal cost.</p>
+<h4>Step 3 — Private market equilibrium</h4>
+<p>The private equilibrium satisfies:</p>
+<div class="math">\[
+PMB=PMC
+\]</div>
+<p>Substitute:</p>
+<div class="math">\[
+\begin{aligned}
+100-0.5x&amp;=50\\
+0.5x&amp;=50\\
+x^*&amp;=100
+\end{aligned}
+\]</div>
+<div class="math">\[
+\boxed{x^*=100}
+\]</div>
+<p>The private equilibrium price is:</p>
+<div class="math">\[
+p^*=50
+\]</div>
+<p>Consumers do not take the external marginal benefit for biodiversity into account.</p></div></article>
+<article class="question-block"><h3>Question 2</h3><div class="original-statement"><p>Determine the social marginal benefit (SMB) curve and the efficient quantity of organic fertilizer (\(x^{**}\)).</p></div><button type="button" class="toggle" data-label="Exercise 3 · Question 2" onclick="toggleAnswer(this,'ex3-q2')" aria-controls="ex3-q2" aria-expanded="false">Show correction — Exercise 3 · Question 2 ▾</button><div class="solution" id="ex3-q2"><h4>Step 1 — Identify the externality</h4>
+<p>The use of organic fertilizer generates a positive consumption externality.</p>
+<p>Consequently, the social marginal benefit is higher than the private marginal benefit whenever the external marginal benefit is positive.</p>
+<div class="math">\[
+SMB=PMB+MB
+\]</div>
+<p>The private marginal benefit is:</p>
+<div class="math">\[
+PMB=100-0.5x
+\]</div>
+<p>The external marginal benefit is:</p>
+<div class="math">\[
+MB=\max\{50-0.3x,0\}
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{SMB=100-0.5x+\max\{50-0.3x,0\}}
+\]</div>
+<h4>Step 2 — Determine the complete SMB curve</h4>
+<p>The external marginal benefit is positive when:</p>
+<div class="math">\[
+\begin{aligned}
+50-0.3x&amp;&gt;0\\
+x&amp;&lt;\frac{50}{0.3}\\
+x&amp;&lt;\frac{500}{3}
+\end{aligned}
+\]</div>
+<p>For quantities below \(500/3\):</p>
+<div class="math">\[
+MB=50-0.3x
+\]</div>
+<p>Hence:</p>
+<div class="math">\[
+\begin{aligned}
+SMB&amp;=100-0.5x+50-0.3x\\
+&amp;=150-0.8x
+\end{aligned}
+\]</div>
+<p>For quantities at or above \(500/3\):</p>
+<div class="math">\[
+MB=0
+\]</div>
+<p>Hence:</p>
+<div class="math">\[
+SMB=PMB=100-0.5x
+\]</div>
+<p>The complete social marginal benefit curve is:</p>
+<div class="math">\[
+\boxed{
+SMB(x)=
+\begin{cases}
+150-0.8x,&amp;0\leq x&lt;\frac{500}{3},\\
+100-0.5x,&amp;x\geq\frac{500}{3}.
+\end{cases}}
+\]</div>
+<p>The social and private marginal benefit curves coincide once the external marginal benefit becomes zero.</p>
+<h4>Step 3 — Socially efficient quantity</h4>
+<p>There is no production externality, so:</p>
+<div class="math">\[
+SMC=PMC=50
+\]</div>
+<p>The social optimum satisfies:</p>
+<div class="math">\[
+SMB=SMC
+\]</div>
+<p>Using the positive-external-benefit branch:</p>
+<div class="math">\[
+\begin{aligned}
+150-0.8x&amp;=50\\
+0.8x&amp;=100\\
+x^{**}&amp;=125
+\end{aligned}
+\]</div>
+<p>Verify that the solution belongs to the correct branch:</p>
+<div class="math">\[
+125&lt;\frac{500}{3}\approx166.67
+\]</div>
+<p>Therefore:</p>
+<div class="math">\[
+\boxed{x^{**}=125}
+\]</div>
+<h4>Step 4 — Compare with the private equilibrium</h4>
+<div class="math">\[
+x^*=100&lt;125=x^{**}
+\]</div>
+<p>The private market leads to underconsumption of organic fertilizer.</p>
+<p>Consumers only consider their private marginal benefit and ignore the positive external benefit for biodiversity.</p>
+<p>The socially efficient quantity is therefore larger than the private equilibrium quantity.</p></div></article>
+<article class="question-block"><h3>Question 3</h3><div class="original-statement"><p>Determine the optimal Pigou-Subsidy (\(x^{**}\)) for which the efficient outcome is reached. What is the total government expenditure due to the subsidy?</p></div><button type="button" class="toggle" data-label="Exercise 3 · Question 3" onclick="toggleAnswer(this,'ex3-q3')" aria-controls="ex3-q3" aria-expanded="false">Show correction — Exercise 3 · Question 3 ▾</button><div class="solution" id="ex3-q3"><h4>Step 1 — Determine the optimal Pigouvian subsidy</h4>
+<p>According to the course, a Pigouvian subsidy must equal the external marginal benefit evaluated at the socially efficient quantity.</p>
+<p>Let \(\sigma\) denote the subsidy per liter, so that it is not confused with the quantity \(x^{**}\).</p>
+<div class="math">\[
+\sigma=MB(x^{**})
+\]</div>
+<p>Since:</p>
+<div class="math">\[
+x^{**}=125
+\]</div>
+<p>We obtain:</p>
+<div class="math">\[
+\begin{aligned}
+\sigma&amp;=\max\{50-0.3\times125,0\}\\
+&amp;=50-37.5\\
+&amp;=12.5
+\end{aligned}
+\]</div>
+<div class="math">\[
+\boxed{\sigma=12.5}
+\]</div>
+<p>The government must provide a subsidy of 12.5 per liter of organic fertilizer.</p>
+<p>The subsidy is evaluated at the socially efficient quantity, not at the initial private equilibrium quantity.</p>
+<h4>Step 2 — Verify that the subsidy achieves the social optimum</h4>
+<p>With the subsidy, the equilibrium condition becomes:</p>
+<div class="math">\[
+PMB+\sigma=PMC
+\]</div>
+<p>Substitute:</p>
+<div class="math">\[
+\begin{aligned}
+100-0.5x+12.5&amp;=50\\
+0.5x&amp;=62.5\\
+x&amp;=125
+\end{aligned}
+\]</div>
+<p>Therefore, the subsidy implements:</p>
+<div class="math">\[
+x=x^{**}=125
+\]</div>
+<h4>Step 3 — Calculate total government expenditure</h4>
+<p>Government expenditure equals the subsidy per liter multiplied by the total quantity consumed after the subsidy.</p>
+<div class="math">\[
+\begin{aligned}
+G&amp;=\sigma x^{**}\\
+&amp;=12.5\times125\\
+&amp;=\boxed{1562.5}
+\end{aligned}
+\]</div>
+<p>The government subsidizes all 125 liters, not only the 25 additional liters consumed.</p>
+<h4>Final results</h4>
+<div class="math">\[
+\boxed{
+\begin{aligned}
+x^*&amp;=100\\
+x^{**}&amp;=125\\
+\sigma&amp;=12.5\\
+G&amp;=1562.5
+\end{aligned}}
+\]</div></div></article>
+<details class="provenance"><summary>Correction provenance</summary><p>No handwritten correction was supplied. This correction was reconstructed and mathematically verified by ChatGPT using the professor’s course methodology.</p></details></section>
+<section class="subsection" id="exam-methodology"><div class="part-banner"><span class="part-pill">Exam methodology</span><span class="part-line"></span></div><article class="exercise-card"><h2>Methods to remember</h2><h3>Method 1 — Negative production externality</h3>
+<ul><li>Private equilibrium: maximize each firm's individual profit.</li><li>Social optimum: maximize joint profit when the two firms merge.</li><li>Pigouvian tax: calculate the marginal external damage.</li><li>Include government tax revenue when calculating total surplus.</li></ul>
+<h3>Method 2 — Coasian bargaining</h3>
+<ul><li>Identify who owns the property rights.</li><li>Identify the outcome without an agreement.</li><li>Identify the socially efficient quantity.</li><li>Calculate the buyer's maximum willingness to pay.</li><li>Calculate the seller's minimum willingness to accept.</li><li>Compare both amounts.</li><li>Negotiations are possible when the maximum willingness to pay is at least equal to the minimum willingness to accept.</li></ul>
+<p>Do not confuse profits from a Pigouvian tax scenario with profits from a Coasian bargaining scenario.</p>
+<h3>Method 3 — Emission trading system</h3>
+<ul><li>Write the total required emission reduction.</li><li>Calculate individual marginal abatement costs.</li><li>Equalize marginal abatement costs.</li><li>Solve for individual emission reductions.</li><li>Certificates = initial emissions − emission reductions.</li><li>Certificate price = marginal abatement cost at equilibrium.</li></ul>
+<h3>Method 4 — Positive consumption externality</h3>
+<ul><li>Derive PMB from the inverse demand function.</li><li>Find the private equilibrium using PMB = PMC.</li><li>Construct SMB = PMB + MB.</li><li>Find the social optimum using SMB = SMC.</li><li>Evaluate the Pigouvian subsidy at the social optimum.</li><li>Government expenditure = subsidy per unit × socially efficient quantity.</li></ul></article></section>
+</div></main><script src="producer-exercises.js"></script></body></html>

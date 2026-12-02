@@ -21,7 +21,16 @@
   link.className = 'sidebar-sublink';
   link.textContent = '1 · Externalities';
   if (isExternalities) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
-  group.append(summary, link);
+  const exercises = document.createElement('a');
+  exercises.href = 'externalities_exercises.html';
+  exercises.className = 'sidebar-sublink';
+  exercises.style.color = '#f59e0b';
+  exercises.textContent = '✦ Exercises Part 5-1';
+  if (location.pathname.endsWith('/externalities_exercises.html')) {
+    exercises.classList.add('active');
+    exercises.setAttribute('aria-current', 'page');
+  }
+  group.append(summary, link, exercises);
   nav.appendChild(group);
 })();
 
