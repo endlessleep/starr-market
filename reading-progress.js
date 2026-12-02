@@ -1,3 +1,24 @@
+/* Part V course navigation, shared by every lecture. */
+(() => {
+  const nav = document.querySelector('.sidebar-nav');
+  if (!nav || nav.querySelector('[data-part-v]')) return;
+  const group = document.createElement('details');
+  group.dataset.partV = '';
+  group.className = 'sidebar-group';
+  group.open = location.pathname.endsWith('/externalities.html');
+  const summary = document.createElement('summary');
+  summary.className = 'sidebar-group-title';
+  summary.textContent = '📂 5 — Topics: Externalities & Public Goods';
+  summary.style.cursor = 'pointer';
+  const link = document.createElement('a');
+  link.href = 'externalities.html';
+  link.className = 'sidebar-sublink';
+  link.textContent = '1 · Externalities';
+  if (group.open) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
+  group.append(summary, link);
+  nav.appendChild(group);
+})();
+
 /* One reading-progress implementation for lectures, exercises and introduction. */
 (() => {
   const content = document.querySelector('.main-content');

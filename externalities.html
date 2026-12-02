@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MICRO — Part V · Externalities</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+  <style>
+    :root{--sidebar-bg:#13020A;--sidebar-width:280px;--bg:#0f1117;--card:#161922;--red:#e11d48;--red-bright:#ff2d55;--red-muted:rgba(225,29,72,.1);--red-border:rgba(225,29,72,.3);--blue:#60a5fa;--blue-muted:rgba(59,130,246,.1);--blue-border:rgba(59,130,246,.3);--green:#34d399;--green-muted:rgba(16,185,129,.09);--green-border:rgba(16,185,129,.3);--purple:#c084fc;--purple-muted:rgba(168,85,247,.1);--purple-border:rgba(168,85,247,.3);--amber:#fbbf24;--amber-muted:rgba(245,158,11,.09);--amber-border:rgba(245,158,11,.3);--text:#f8fafc;--text-2:#cbd5e1;--text-3:#94a3b8;--border:rgba(255,255,255,.07);--radius:10px;--font:'Outfit',sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);display:flex;line-height:1.65}
+    .sidebar{width:var(--sidebar-width);position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column;overflow:hidden;background:var(--sidebar-bg);border-right:1px solid var(--border);transition:transform .25s}
+    .sidebar.collapsed{transform:translateX(-100%)}
+    .sidebar-brand{display:flex;justify-content:space-between;align-items:center;padding:22px 20px 16px;border-bottom:1px solid var(--border)}
+    .sidebar-brand h1{font-size:1.3rem;letter-spacing:1px}
+    .sidebar-brand h1 span{color:var(--red)}
+    .sidebar-close{border:0;background:none;color:var(--text-3);font-size:1.3rem;cursor:pointer}
+    .sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+    .sidebar-group-title{padding:10px 22px 6px;color:var(--text-3);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+    .sidebar-sublink{display:flex;padding:9px 22px 9px 36px;color:var(--text-3);text-decoration:none;font-size:.85rem;font-weight:600;border-left:3px solid transparent}
+    .sidebar-sublink:hover{background:rgba(255,255,255,.04);color:var(--text)}
+    .sidebar-sublink.active{background:var(--red-muted);border-left-color:var(--red);color:var(--red-bright)}
+    .sidebar-footer{padding:14px 16px;border-top:1px solid var(--border)}
+    .sidebar-status{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:rgba(255,255,255,.04);color:var(--text-3);font-size:.78rem;line-height:1.4}
+    .sidebar-status strong{display:block;color:var(--text);font-size:.82rem}
+    .main-wrap{min-width:0;flex:1;margin-left:var(--sidebar-width);transition:margin-left .25s}
+    .main-wrap.expanded{margin-left:0}
+    .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;height:64px;padding:0 28px;border-bottom:1px solid var(--border);background:rgba(15,17,23,.92);backdrop-filter:blur(12px)}
+    .topbar-toggle{width:38px;height:38px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}
+    .breadcrumb{color:var(--text-3);font-size:.88rem}
+    .breadcrumb strong{color:var(--text)}
+    .topbar-pill{margin-left:auto;padding:5px 14px;border:1px solid var(--red-border);border-radius:999px;background:var(--red-muted);color:var(--red-bright);font-size:.78rem;font-weight:700}
+    .main-content{width:100%;max-width:980px;margin:0 auto;padding:40px 44px 76px}
+    .page-title{padding-bottom:24px;border-bottom:1px solid var(--border)}
+    .page-label{margin-bottom:8px;color:var(--red);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+    .page-title h1{font-size:2.1rem;line-height:1.2}
+    .page-title p{margin-top:8px;color:var(--text-3)}
+    section{margin-top:44px}
+    .part-banner{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .part-pill{padding:6px 15px;border:1px solid var(--blue-border);border-radius:999px;background:var(--blue-muted);color:var(--blue);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+    .part-line{height:1px;flex:1;background:var(--border)}
+    h2{font-size:1.38rem;margin-bottom:12px}
+    h3{font-size:1.05rem;margin:27px 0 12px;color:var(--text)}
+    h4{margin:19px 0 8px;color:var(--text);font-size:.96rem}
+    p{color:var(--text-2);font-size:.94rem}
+    p+p{margin-top:10px}
+    .lead{font-size:1rem;line-height:1.75}
+    .key-note,.remark,.question{margin:16px 0;padding:14px 17px;border-left:3px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;background:var(--blue-muted);color:var(--text-2)}
+    .remark{border-left-color:var(--amber);background:var(--amber-muted)}
+    .question{border-left-color:var(--purple);background:var(--purple-muted)}
+    .key-note strong,.remark strong,.question strong{color:var(--text)}
+    .math{margin:14px 0;padding:14px 18px;overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:#11151e;text-align:center}
+    .math.emphasis{border-color:var(--blue-border);background:var(--blue-muted)}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{padding:19px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+    .card h3{margin:0 0 7px;font-size:.94rem;color:var(--blue)}
+    .card p{font-size:.9rem}
+    .card.full{grid-column:1/-1}
+    .term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .term{padding:19px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+    .term h3{margin:0 0 7px;color:var(--blue);font-size:.95rem}
+    .term p{font-size:.91rem}
+    .list{list-style:none;display:grid;gap:10px;margin:13px 0}
+    .list li{color:var(--text-2);font-size:.92rem}
+    .list li::before{content:'—';color:var(--blue);font-weight:800;margin-right:8px}
+    .numbered{margin:13px 0 13px 22px;color:var(--text-2);font-size:.92rem}
+    .numbered li{padding-left:5px;margin:8px 0}
+    .reference{margin:12px 0;padding:13px 16px;border:1px solid var(--border);border-radius:var(--radius);background:rgba(255,255,255,.025);color:var(--text-3);font-size:.88rem}
+    .reference em{color:var(--text-2)}
+    .data-table{width:100%;margin:15px 0;border-collapse:collapse;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);font-size:.88rem}
+    .data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text-2);text-align:left;vertical-align:top}
+    .data-table th{color:var(--blue);font-weight:800;background:rgba(59,130,246,.06)}
+    .data-table tr:last-child td{border-bottom:0}
+    .small{font-size:.88rem;color:var(--text-3)}
+    @media(max-width:800px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main-wrap{margin-left:0}.main-content{padding:30px 20px 55px}.topbar{padding:0 18px}.cards,.term-grid{grid-template-columns:1fr}.topbar-pill{display:none}}
+    @media(max-width:520px){.main-content{padding:24px 14px 48px}.topbar{height:58px;padding:0 12px}.breadcrumb{font-size:.76rem}.page-title h1{font-size:1.75rem}.math{padding:10px 6px;font-size:.85rem}.data-table{font-size:.8rem}.data-table th,.data-table td{padding:10px}}
+  .lecture-figure{margin:22px 0}.lecture-figure img{display:block;width:100%;height:auto;background:white;filter:none;border-radius:8px}.lecture-figure>a{display:block;cursor:zoom-in}.lecture-figure figcaption{text-align:center;color:var(--text-3);font-size:.88rem;margin-top:10px}.lecture-figure a{color:var(--blue)}.key-note h3{margin:0 0 10px}.sidebar-link{display:block;padding:11px 22px;color:var(--text-3);text-decoration:none;font-weight:700}
+  </style>
+<link rel="stylesheet" href="midterm-nav.css">
+<link rel="stylesheet" href="reading-progress.css">
+<script defer src="reading-progress.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h1>MICRO<span>.</span></h1>
+      <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Toggle navigation">✕</button>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+    <a href="midterm.html" class="sidebar-link">Midterm Sheet</a>
+    <a href="index.html" class="sidebar-single-link">
+      📂 0 — Introduction
+    </a>
+
+        <div class="sidebar-group">
+      <div class="sidebar-group-title">📂 1 — Choice Theory</div>
+      <a href="lecture1.html" class="sidebar-sublink">1 · Preferences</a>
+      <a href="utility.html" class="sidebar-sublink">2 · Utility</a>
+      <a href="choice.html" class="sidebar-sublink">3 · Choice</a>
+      <a href="exercises.html" class="sidebar-sublink" style="color:#f59e0b;">✦ Exercises Part 1-1</a>
+      <a href="consumer_preferences.html" class="sidebar-sublink">4 · Consumer Preferences</a>
+      <a href="revealed_preferences.html" class="sidebar-sublink">5 · Revealed Preferences</a>
+      <a href="consumer_exercises.html" class="sidebar-sublink" style="color:#f59e0b;">✦ Exercises Part 1-2</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-title">📂 2 — Consumer Theory</div>
+      <a href="consumer_theory.html" class="sidebar-sublink">1 · Consumer’s Preferences</a>
+      <a href="consumer_behavior.html" class="sidebar-sublink">2 · Consumer’s Behavior</a>
+      <a href="consumer_theory_exercises.html" class="sidebar-sublink" style="color:#f59e0b;">✦ Exercises Part 2-1</a>
+      <a href="income_price_effects.html" class="sidebar-sublink">3 · Income and Price Effects</a>
+      <a href="income_price_effects_exercises.html" class="sidebar-sublink" style="color:#f59e0b;">✦ Exercises Part 2-2</a>
+    </div>
+  <div class="sidebar-group"><div class="sidebar-group-title">📂 3 — Producer Theory</div><a href="producer_theory.html" class="sidebar-sublink">1 · Technology &amp; Production</a><a href="producer_theory_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 3-1</a><a href="producer_profit.html" class="sidebar-sublink">2 · Profit Maximization</a><a href="producer_costs.html" class="sidebar-sublink">3 · Cost Minimization &amp; Costs</a><a href="producer_efficiency.html" class="sidebar-sublink">4 · Efficiency</a><a href="producer_costs_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 3-2</a></div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-title">📂 4 — Equilibrium &amp; Welfare</div>
+      <a href="partial_equilibrium.html" class="sidebar-sublink">1 · Partial Equilibrium</a>
+      <a href="partial_equilibrium_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 4-1</a>
+      <a href="general_equilibrium_exchange.html" class="sidebar-sublink">2 · General Equilibrium in the Exchange Economy</a>
+      <a href="general_equilibrium_productive.html" class="sidebar-sublink">3 · General Equilibrium in the Productive Economy</a>
+      <a href="general_equilibrium_exercises.html" class="sidebar-sublink" style="color:#f59e0b">✦ Exercises Part 4-2</a>
+    </div>
+  </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-status"><strong>Part V · Externalities</strong>Course notes through Cap-and-Trade.</div>
+    </div>
+  </aside>
+
+  <main class="main-wrap" id="main-wrap">
+    <div class="topbar">
+      <button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">MICRO &nbsp;›&nbsp; Topics: Externalities &amp; Public Goods &nbsp;›&nbsp; <strong>1. Externalities</strong></div>
+      <div class="topbar-pill">Part V</div>
+    </div>
+
+    <div class="main-content">
+      <header class="page-title">
+        <div class="page-label">Part V — Topics: Externalities &amp; Public Goods</div>
+        <h1>1. Externalities</h1>
+        <p>Definitions · Inefficiency · Coasian solution · Governmental solutions</p>
+      </header>
+
+
+
+      <section>
+        <div class="part-banner"><span class="part-pill">Definition</span><span class="part-line"></span></div>
+        <h2>Externalities</h2>
+        <p class="lead">Externalities arise whenever the actions of one economic agent directly affect another economic agent outside market mechanisms.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Externality</h3>
+            <p>A steel plant pollutes a river used for recreation.</p>
+          </article>
+          <article class="card">
+            <h3>Not an externality</h3>
+            <p>A steel plant uses more electricity and bids up the price paid by other electricity customers. The effect operates through a market mechanism.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="part-banner"><span class="part-pill">Inefficiency</span><span class="part-line"></span></div>
+        <h2>The inefficiency of negative production externalities</h2>
+        <p class="lead">A negative production externality arises when a firm’s production reduces the well-being of others who are not compensated by the firm.</p>
+        <div class="term-grid">
+          <article class="term">
+            <h3>Private marginal cost (PMC)</h3>
+            <p>The direct cost to producers of producing an additional unit of a good.</p>
+          </article>
+          <article class="term">
+            <h3>Marginal damage (MD)</h3>
+            <p>Any additional cost associated with producing the good that is imposed on others but not paid by producers.</p>
+          </article>
+          <article class="term">
+            <h3>Social marginal cost</h3>
+            <p>The private marginal cost to producers plus marginal damage.</p>
+            <div class="math">\[\mathrm{SMC}=\mathrm{PMC}+\mathrm{MD}.\]</div>
+          </article>
+        </div>
+
+        <h3>A numerical example</h3>
+        <ul class="list">
+          <li>The economy has an initial endowment \(Z\) of the numeraire good. Firms produce \(x\) cars at a cost of \(c(x)\) units of the numeraire.</li>
+          <li>Firms generate \(x\) units of pollution: \(P(x)=x\).</li>
+          <li>Let \(p\) denote the market price of cars.</li>
+          <li>Consumers consume \(m\) units of the numeraire and have quasilinear utility \(u(x)+m-d\times P(x)\), where \(d\) is the marginal damage of pollution.</li>
+        </ul>
+        <p>The economy’s resource constraint is:</p>
+        <div class="math">\[Z=m+c(x)\quad\Rightarrow\quad m=Z-c(x).\]</div>
+        <p>The initial numeraire is either consumed or used to produce cars. Substituting this constraint gives social welfare:</p>
+        <div class="math emphasis">\[\begin{aligned}
+          W(x)&amp;=u(x)+m-dP(x)\\
+              &amp;=u(x)+Z-c(x)-dP(x).
+        \end{aligned}\]</div>
+
+        <h3>Market equilibrium</h3>
+        <div class="cards">
+          <article class="card">
+            <h3>Firms</h3>
+            <p>Firms maximize profit:</p>
+            <div class="math">\[\max_x\; px-c(x).\]</div>
+            <p>Supply satisfies the first-order condition:</p>
+            <div class="math">\[c'(x^S)=p.\]</div>
+          </article>
+          <article class="card">
+            <h3>Consumers</h3>
+            <p>Consumers maximize utility while taking \(P(x)\) as fixed: an individual car has an infinitesimal effect on pollution and does not affect the optimization.</p>
+            <div class="math">\[\max_x\; u(x)+Z-px.\]</div>
+            <p>Demand satisfies the first-order condition:</p>
+            <div class="math">\[u'(x^D)=p.\]</div>
+          </article>
+        </div>
+        <p>At equilibrium, private marginal benefit equals private marginal cost:</p>
+        <div class="math emphasis">
+          \[
+            u'(x^D)=c'(x^S).
+          \]
+        </div>
+        <p><strong>This equilibrium is not Pareto-efficient.</strong></p>
+
+        <h3>Perturbation argument</h3>
+        <p>Suppose car production decreases by a small amount \(\Delta x&lt;0\). Since \(P(x)=x\), pollution also changes by \(\Delta x\). The first-order effect on social welfare is:</p>
+        <div class="math">\[\begin{aligned}
+          \Delta W&amp;\approx u'(x)\Delta x-d\times\Delta x-c'(x)\Delta x\\
+                  &amp;\approx-d\times\Delta x&gt;0.
+        \end{aligned}\]</div>
+        <p>At market equilibrium, \(x^D=x^S=x\) and \(u'(x^D)=c'(x^S)\). The lost benefit from slightly fewer cars and the saved production cost cancel to first order. The remaining effect is the gain from lower pollution: \(-d\Delta x&gt;0\).</p>
+        <div class="key-note">
+          <strong>Result.</strong> At equilibrium, \(\mathrm{PMB}&lt;\mathrm{SMC}\): there is over-production.
+        </div>
+        <figure class="lecture-figure"><a href="images/externalities-negative-production.png" target="_blank" rel="noopener" aria-label="Enlarge: Negative production externalities"><img src="images/externalities-negative-production.png" alt="Blue supply S = PMC and blue demand D = PMB = SMB meet at A. Red SMC = PMC + MD meets demand at C; B is above A at Q1. Triangle ABC is deadweight loss." loading="lazy"></a><figcaption>Negative production externalities · <a href="images/externalities-negative-production.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure><div class="key-note"><h3>Read the diagram</h3><p>The blue supply curve is \(S=PMC\); blue demand is \(D=PMB=SMB\). The red curve is \(SMC=PMC+MD\), with a vertical gap of $100 in marginal damage. At <strong>A</strong>, private demand and supply meet at \((Q_1,P_1)\). At <strong>C</strong>, demand meets social marginal cost at the efficient quantity \(Q_2\). <strong>B</strong> shows social marginal cost at \(Q_1\).<br><br>Because firms do not pay the damage, \(Q_1&gt;Q_2\): there is <strong>overproduction</strong>. Between these quantities, each extra unit costs society more than its benefit. The shaded triangle ABC adds up those net losses: it is <strong>deadweight loss</strong>.</p></div>
+      </section>
+
+      <section>
+        <div class="part-banner"><span class="part-pill">Other types</span><span class="part-line"></span></div>
+        <h2>Other types of externalities</h2>
+
+        <h3>Negative consumption externalities</h3>
+        <p>A negative consumption externality arises when an individual’s consumption reduces the well-being of others who are not compensated by that individual.</p>
+        <div class="term-grid">
+          <article class="term">
+            <h3>Private marginal benefit (PMB)</h3>
+            <p>The direct benefit to consumers of consuming an additional unit of a good.</p>
+          </article>
+          <article class="term">
+            <h3>Marginal damage (MD)</h3>
+            <p>Additional costs associated with consumption that are imposed on others but not paid by consumers.</p>
+          </article>
+          <article class="term">
+            <h3>Social marginal benefit (SMB)</h3>
+            <p>The private marginal benefit minus the marginal damage imposed on others.</p>
+            <div class="math">\[\mathrm{SMB}=\mathrm{PMB}-\mathrm{MD}.\]</div>
+          </article>
+        </div>
+
+        <figure class="lecture-figure"><a href="images/externalities-negative-consumption.png" target="_blank" rel="noopener" aria-label="Enlarge: Negative consumption externalities"><img src="images/externalities-negative-consumption.png" alt="Blue supply S = PMC = SMC meets demand D = PMB at A. Red SMB = PMB − MD meets supply at C. The $0.40 damage gap creates deadweight loss triangle ABC." loading="lazy"></a><figcaption>Negative consumption externalities · <a href="images/externalities-negative-consumption.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure><div class="key-note"><h3>Read the diagram</h3><p>Blue supply is \(S=PMC=SMC\), blue demand is \(D=PMB\), and the red curve is \(SMB=PMB-MD\). The vertical gap is $0.40 per pack. <strong>A</strong> is the private equilibrium \((Q_1,P_1)\). <strong>C</strong>, where SMB meets SMC, gives the efficient quantity \(Q_2\). <strong>B</strong> shows SMB at \(Q_1\).<br><br>The external damage comes from <strong>consumption</strong>, so we subtract it from the benefit curve; production costs are unchanged. Since consumers ignore this damage, \(Q_1&gt;Q_2\): there is <strong>overconsumption</strong>. Triangle ABC measures the excess social costs over social benefits of the extra packs.</p></div>
+
+        <h3>Positive externalities</h3>
+        <p>Externalities can also be positive.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Positive production externality</h3>
+            <p>Beehives of honey producers have a positive effect on pollination and agricultural output.</p>
+          </article>
+          <article class="card">
+            <h3>Positive consumption externality</h3>
+            <p>A beautiful private garden is enjoyed by passers-by.</p>
+          </article>
+        </div>
+        <figure class="lecture-figure"><a href="images/externalities-positive-production.png" target="_blank" rel="noopener" aria-label="Enlarge: Positive production externalities"><img src="images/externalities-positive-production.png" alt="Blue PMC meets demand at A; lower red SMC = PMC − MB meets demand at B. C lies below A at Q1. Q2 exceeds Q1, with deadweight loss triangle ABC." loading="lazy"></a><figcaption>Positive production externalities · <a href="images/externalities-positive-production.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure><div class="key-note"><h3>Read the diagram</h3><p>Blue supply is \(S=PMC\), and blue demand is \(D=PMB=SMB\). The red curve is \(SMC=PMC-MB\): subtract the marginal external benefit because production also helps others. The vertical gap is \(MB\). <strong>A</strong> is the private equilibrium \((Q_1,P_1)\); <strong>B</strong> is the social optimum \((Q_2,P_2)\); <strong>C</strong> shows social marginal cost at \(Q_1\).<br><br>Producers do not receive the external benefit, so \(Q_1&lt;Q_2\): there is <strong>underproduction</strong>. Between these quantities, social benefits exceed social costs. Triangle ABC is the welfare gain lost because these units are not produced.</p></div>
+      </section>
+
+      <section>
+        <div class="part-banner"><span class="part-pill">Coasian solution</span><span class="part-line"></span></div>
+        <h2>Coase theorem</h2>
+        <div class="key-note">
+          <strong>Coase theorem.</strong>
+          <ol class="numbered">
+            <li>When property rights are well defined and bargaining is costless, negotiations between the party creating the externality and the affected party can bring about the socially optimal market quantity.</li>
+            <li>Absent relevant income effects, the efficient quantity of a good producing an externality does not depend on which party is assigned property rights, as long as someone is assigned those rights.</li>
+          </ol>
+        </div>
+
+        <h3>Example: pollution in a river used for swimming</h3>
+        <div class="cards">
+          <article class="card">
+            <h3>Individuals own the river</h3>
+            <p>Individuals can charge firms per unit of pollution.</p>
+          </article>
+          <article class="card">
+            <h3>Firms own the river</h3>
+            <p>Consumers pay firms per unit of pollution reduction.</p>
+          </article>
+        </div>
+        <p>Both allocations of property rights yield an efficient, socially optimal outcome. Final utility, however, depends on the allocation of property rights.</p>
+
+        <h3>Limits</h3>
+        <ul class="list">
+          <li><strong>Bargaining is not always costless.</strong> If millions of people suffer from air pollution, government would need to bargain in the name of affected agents.</li>
+          <li><strong>Marginal damage is not always common knowledge.</strong> It can be difficult to identify the damage that a firm causes to air quality.</li>
+        </ul>
+        <div class="key-note">
+          <strong>When bargaining works.</strong> A Coasian solution is adapted to small-scale, localized externalities. Large-scale, global externalities require a governmental solution to aggregate the interests of all agents.
+        </div>
+      </section>
+
+      <section>
+        <div class="part-banner"><span class="part-pill">Governmental solutions</span><span class="part-line"></span></div>
+        <h2>Price or quantity?</h2>
+        <p class="lead">Policy-makers can employ two kinds of remedy for externalities:</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Price policy</h3>
+            <p>A corrective tax equal to MD for a negative externality, or a subsidy equal to MB for a positive externality.</p>
+          </article>
+          <article class="card">
+            <h3>Quantity regulation</h3>
+            <p>The government forces production or consumption of the socially efficient quantity.</p>
+          </article>
+        </div>
+
+        <h3>Pigouvian tax</h3>
+        <p>A <strong>Pigouvian tax</strong> sets the per-unit tax equal to marginal damage at the socially efficient quantity \(Q^{**}\):</p>
+        <div class="math emphasis">
+          \[
+            \boxed{t=\mathrm{MD}(Q^{**})}.
+          \]
+        </div>
+
+
+        <figure class="lecture-figure"><a href="images/externalities-pigouvian-tax.png" target="_blank" rel="noopener" aria-label="Enlarge: Pigouvian tax"><img src="images/externalities-pigouvian-tax.png" alt="Tax t = MD shifts blue supply PMC1 to red PMC2 = PMC1 + MD = SMC. Equilibrium moves from A at Q1, P1 to B at Q2, P2." loading="lazy"></a><figcaption>Pigouvian tax · <a href="images/externalities-pigouvian-tax.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure><div class="key-note"><h3>Read the diagram</h3><p>Initial blue supply is \(S=PMC_1\), and demand is \(D=PMB=SMB\). A tax of \(t=MD\) shifts supply upward to the red curve \(SMC=PMC_2=PMC_1+MD\). <strong>A</strong> is the initial equilibrium \((Q_1,P_1)\). <strong>B</strong> is the new equilibrium \((Q_2,P_2)\), where demand meets SMC.<br><br>The tax <strong>internalizes the externality</strong>: firms face the damage as a cost when choosing output. Quantity falls from \(Q_1\) to \(Q_2\), and the consumer price rises from \(P_1\) to \(P_2\). Producers receive the consumer price minus the tax. The graph has constant MD, so the two supply curves are parallel; in general, set the tax at \(MD(Q^{**})\). This implements the social optimum, but is difficult when MD is not common knowledge.</p></div>
+
+        <h3>Quantity regulation</h3>
+        <ul class="list">
+          <li>Set a fixed level of authorized pollution per agent.</li>
+          <li>Agents who pollute more than the authorized level face legal sanctions.</li>
+        </ul>
+        <p>Quantity regulation achieves the social optimum if the cap is correctly set. It is easy to implement in the course framework, but has two drawbacks:</p>
+        <ul class="list">
+          <li><strong>Dynamic inefficiency:</strong> it reduces the incentive to innovate.</li>
+          <li><strong>Allocative inefficiency:</strong> costs of pollution reduction may be heterogeneous.</li>
+        </ul>
+
+        <h3>Cap-and-trade</h3>
+        <ul class="list">
+          <li>Set a fixed level of authorized pollution.</li>
+          <li>Auction permits to agents.</li>
+          <li>Allow agents to trade permits.</li>
+        </ul>
+        <ul class="list">
+          <li><strong>Social optimum:</strong> if the total number of permits is set correctly.</li>
+          <li><strong>Dynamic efficiency:</strong> each agent’s opportunity cost of emissions equals the permit price. Reducing emissions frees permits to sell or avoids buying them, so innovation has a financial reward.</li>
+          <li><strong>Allocative efficiency:</strong> agents with the highest marginal cost of pollution reduction buy the most permits; agents with the lowest marginal cost of pollution reduction sell the most permits.</li>
+        </ul>
+      </section>
+
+      <p class="remark"><strong>Course outline:</strong> “Research Focus: How to measure externalities?” is listed next. Its content has not been supplied for this chapter.</p>
+    </div>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const main = document.getElementById('main-wrap');
+      if (window.matchMedia('(max-width:800px)').matches) {
+        sidebar.classList.toggle('open');
+      } else {
+        const collapsed = sidebar.classList.toggle('collapsed');
+        main.classList.toggle('expanded', collapsed);
+      }
+    }
+  </script>
+</body>
+</html>
