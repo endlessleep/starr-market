@@ -2,20 +2,13 @@
 (() => {
   const nav = document.querySelector('.sidebar-nav');
   if (!nav || nav.querySelector('[data-part-v]')) return;
-  const group = document.createElement('details');
+  const group = document.createElement('div');
   group.dataset.partV = '';
   group.className = 'sidebar-group';
   const isExternalities = location.pathname.endsWith('/externalities.html');
-  // Navigation never chooses a collapsed state based on the current chapter.
-  group.open = true;
-  try { group.open = localStorage.getItem('micro_part_v_open') !== 'false'; } catch {}
-  group.addEventListener('toggle', () => {
-    try { localStorage.setItem('micro_part_v_open', String(group.open)); } catch {}
-  });
-  const summary = document.createElement('summary');
-  summary.className = 'sidebar-group-title';
-  summary.textContent = '📂 5 — Topics: Externalities & Public Goods';
-  summary.style.cursor = 'pointer';
+  const title = document.createElement('div');
+  title.className = 'sidebar-group-title';
+  title.textContent = '📂 5 — Topics: Externalities & Public Goods';
   const link = document.createElement('a');
   link.href = 'externalities.html';
   link.className = 'sidebar-sublink';
@@ -30,7 +23,7 @@
     exercises.classList.add('active');
     exercises.setAttribute('aria-current', 'page');
   }
-  group.append(summary, link, exercises);
+  group.append(title, link, exercises);
   nav.appendChild(group);
 })();
 
